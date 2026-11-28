@@ -1,0 +1,889 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=85ec4a7d-505d-4c3b-abe9-71aa4d786c12
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#050807" />
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <title data-i18n="docTitle">Zing Sparkling Soda</title>
+  <style>
+    iframe[title*="Powered by Netlify"],
+    iframe[title*="Netlify Drawer"],
+    [data-netlify-hud],
+    [data-nf-hud] {
+      display: none !important;
+      visibility: hidden !important;
+      pointer-events: none !important;
+    }
+  </style>
+  <script>
+    (function () {
+      var selectors = [
+        'script[data-nf-variant]',
+        'iframe[title*="Powered by Netlify"]',
+        'iframe[title*="Netlify Drawer"]',
+        '[data-netlify-hud]',
+        '[data-nf-hud]'
+      ].join(',');
+      function removeNetlifyHud(root) {
+        if (!root || !root.querySelectorAll) return;
+        Array.prototype.forEach.call(root.querySelectorAll(selectors), function (node) {
+          node.remove();
+        });
+      }
+      removeNetlifyHud(document);
+      new MutationObserver(function (records) {
+        records.forEach(function (record) {
+          Array.prototype.forEach.call(record.addedNodes, function (node) {
+            if (node.nodeType !== 1) return;
+            if (node.matches && node.matches(selectors)) node.remove();
+            else removeNetlifyHud(node);
+          });
+        });
+      }).observe(document.documentElement, { childList: true, subtree: true });
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #eef2ed;
+      --ink: #101513;
+      --muted: #4a5550;
+      --line: rgba(16, 21, 19, .16);
+      --panel: #ffffff;
+      --panel-dark: #0a0e0c;
+      --hero-bg: #fff8dc;
+      --hero-ink: #17170e;
+      --hero-muted: #555342;
+      --accent: #f3a529;
+      --accent-rgb: 243, 165, 41;
+      --label-a: #ffca3a;
+      --label-b: #ff6a00;
+      --display: "Archivo Black", Impact, sans-serif;
+      --body: "Inter", ui-sans-serif, system-ui, sans-serif;
+      --hero-min: 720px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #080b0a;
+        --ink: #f4f8f5;
+        --muted: #a9b2ad;
+        --line: rgba(255, 255, 255, .13);
+        --panel: #111613;
+        --panel-dark: #050807;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--body);
+      -webkit-font-smoothing: antialiased;
+    }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+
+    .hero {
+      position: relative;
+      min-height: max(100svh, var(--hero-min));
+      overflow: hidden;
+      isolation: isolate;
+      color: var(--hero-ink);
+      background: var(--hero-bg);
+      cursor: grab;
+      --pointer-x: 0;
+      --pointer-y: 0;
+    }
+    .hero:active { cursor: grabbing; }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: -15%;
+      z-index: -3;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(var(--accent-rgb), .30) 0, rgba(var(--accent-rgb), .14) 28%, transparent 58%),
+        radial-gradient(circle at 10% 86%, rgba(var(--accent-rgb), .15), transparent 34%),
+        linear-gradient(145deg, #fffdf3 0%, #fff5d1 100%);
+      transition: background .9s ease;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      opacity: .24;
+      pointer-events: none;
+      background-image: radial-gradient(circle, rgba(23,23,14,.34) .65px, transparent .75px);
+      background-size: 24px 24px;
+      mask-image: linear-gradient(to bottom, black, transparent 80%);
+    }
+    .topbar {
+      position: absolute;
+      z-index: 30;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      min-height: 84px;
+      padding: 18px clamp(20px, 4vw, 64px);
+      border-bottom: 1px solid rgba(23,23,14,.12);
+      background: linear-gradient(to bottom, rgba(255,253,243,.92), rgba(255,253,243,0));
+    }
+    .brand {
+      font-family: var(--display);
+      font-size: 1.25rem;
+      letter-spacing: -.04em;
+      text-decoration: none;
+    }
+    .brand span { color: var(--accent); }
+    .topbar nav { display: flex; align-items: center; gap: clamp(18px, 3vw, 44px); }
+    .topbar nav a {
+      min-height: 44px;
+      display: inline-grid;
+      place-items: center;
+      color: #25251a;
+      font-size: .82rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: color .25s ease;
+    }
+    .topbar nav a:hover { color: var(--accent); }
+    .batch {
+      justify-self: end;
+      color: #666350;
+      font: 600 .72rem/1 var(--body);
+      letter-spacing: .08em;
+    }
+
+    .bubble-field {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .ambient-bubble {
+      position: absolute;
+      left: var(--left);
+      bottom: -12%;
+      width: var(--size);
+      aspect-ratio: 1;
+      border: 1px solid rgba(var(--accent-rgb), .25);
+      border-radius: 50%;
+      opacity: 0;
+      background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.72), rgba(255,255,255,.08) 38%, rgba(var(--accent-rgb),.10) 70%, transparent 72%);
+      box-shadow: inset -3px -4px 10px rgba(var(--accent-rgb),.10);
+      animation: bubbleRise var(--duration) linear infinite;
+      animation-delay: var(--delay);
+    }
+    @keyframes bubbleRise {
+      0% { opacity: 0; transform: translate3d(0,0,0) scale(.72); }
+      12% { opacity: var(--opacity); }
+      58% { transform: translate3d(var(--drift),-54vh,0) scale(1); }
+      90% { opacity: var(--opacity); }
+      100% { opacity: 0; transform: translate3d(calc(var(--drift) * -.35),-116vh,0) scale(1.08); }
+    }
+
+    .giant-word {
+      position: absolute;
+      z-index: 1;
+      top: 50%;
+      left: 50%;
+      width: max-content;
+      transform: translate(-50%, -56%);
+      font-family: var(--display);
+      font-size: clamp(5rem, 18vw, 16rem);
+      line-height: .75;
+      letter-spacing: -.065em;
+      color: transparent;
+      background: linear-gradient(112deg, rgba(var(--accent-rgb),.14) 18%, rgba(var(--accent-rgb),.28) 39%, rgba(255,255,255,.96) 48%, rgba(var(--accent-rgb),.34) 56%, rgba(var(--accent-rgb),.14) 82%);
+      background-size: 260% 100%;
+      background-position: 120% 50%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-stroke: clamp(1px, .16vw, 2.6px) rgba(var(--accent-rgb), .34);
+      user-select: none;
+      pointer-events: none;
+      filter: drop-shadow(0 10px 24px rgba(var(--accent-rgb), .12));
+      animation: wordShine 4.8s ease-in-out infinite;
+      transition: opacity .35s ease;
+    }
+    .giant-word.out { animation: wordOut .32s ease forwards; }
+    .giant-word.in { animation: wordIn .72s cubic-bezier(.16,1,.3,1) forwards, wordShine 4.8s .72s ease-in-out infinite; }
+    @keyframes wordOut { to { opacity: 0; transform: translate(-62%, -56%) scale(.96); filter: blur(9px); } }
+    @keyframes wordIn { from { opacity: 0; transform: translate(-36%, -56%) scale(1.04); filter: blur(11px); } to { opacity: 1; transform: translate(-50%, -56%) scale(1); } }
+    @keyframes wordShine { 0%,24% { background-position: 120% 50%; } 68%,100% { background-position: -120% 50%; } }
+
+    .scene {
+      position: absolute;
+      z-index: 3;
+      inset: 90px 0 90px;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+      perspective: 1100px;
+    }
+    .can-wrap {
+      position: relative;
+      z-index: 8;
+      width: clamp(205px, 24vw, 355px);
+      aspect-ratio: .5;
+      transform-style: preserve-3d;
+      transform: rotateX(calc(var(--pointer-y) * -1deg)) rotateY(calc(var(--pointer-x) * 1deg));
+      transition: transform .25s ease-out;
+      filter: drop-shadow(0 32px 25px rgba(45,35,14,.28)) drop-shadow(0 12px 24px rgba(var(--accent-rgb), .18));
+      animation: canFloat 4.6s ease-in-out infinite;
+    }
+    @keyframes canFloat { 0%,100% { translate: 0 8px; } 50% { translate: 0 -10px; } }
+    .can-wrap::after {
+      content: "";
+      position: absolute;
+      left: 12%; right: 12%; bottom: 1.5%; height: 8%;
+      border-radius: 50%;
+      background: rgba(0,0,0,.72);
+      filter: blur(12px);
+      transform: translateZ(-20px);
+    }
+    .can-image {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      width: 100%; height: 100%;
+      object-fit: contain;
+      user-select: none;
+      transform-origin: 50% 52%;
+      backface-visibility: hidden;
+      will-change: opacity, transform, filter;
+    }
+    .can-image.flip-out { animation: canFlipOut .25s cubic-bezier(.55,.06,.68,.19) both; }
+    .can-image.flip-in { animation: canFlipIn .68s cubic-bezier(.16,1,.3,1) both; }
+    @keyframes canFlipOut {
+      from { opacity: 1; transform: rotateY(0) rotateZ(0) scale(1); filter: blur(0); }
+      to { opacity: .08; transform: rotateY(-88deg) rotateZ(-5deg) scale(.72); filter: blur(7px); }
+    }
+    @keyframes canFlipIn {
+      0% { opacity: .08; transform: rotateY(92deg) rotateZ(6deg) scale(.70); filter: blur(8px); }
+      58% { opacity: 1; transform: rotateY(-8deg) rotateZ(-1deg) scale(1.08); filter: blur(0); }
+      78% { transform: rotateY(3deg) rotateZ(.5deg) scale(.985); }
+      100% { opacity: 1; transform: rotateY(0) rotateZ(0) scale(1); filter: none; }
+    }
+    .fizz-burst {
+      position: absolute;
+      z-index: 10;
+      top: 50%; left: 50%;
+      width: 1px; height: 1px;
+      pointer-events: none;
+    }
+    .fizz-particle {
+      position: absolute;
+      width: var(--size); height: var(--size);
+      margin: calc(var(--size) / -2);
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.88);
+      background: rgba(var(--accent-rgb),.52);
+      box-shadow: 0 0 10px rgba(var(--accent-rgb),.5), inset 1px 1px 2px rgba(255,255,255,.88);
+      animation: fizzPop var(--time) cubic-bezier(.16,.8,.3,1) var(--delay) both;
+    }
+    .fizz-particle.spark { border-radius: 2px; transform: rotate(45deg); }
+    @keyframes fizzPop {
+      0% { opacity: 0; translate: 0 0; scale: .2; }
+      14% { opacity: 1; scale: 1; }
+      100% { opacity: 0; translate: var(--x) var(--y); scale: .35; }
+    }
+
+    .fruit-layer { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+    .fruit {
+      position: absolute;
+      width: clamp(310px, 42vw, 650px);
+      aspect-ratio: 1.5;
+      object-fit: contain;
+      opacity: .88;
+      filter: saturate(1.12) contrast(1.02) drop-shadow(0 14px 18px rgba(var(--accent-rgb), .13));
+      will-change: transform, opacity, filter;
+    }
+    .fruit:nth-child(1) { left: -9%; top: 2%; transform: rotate(-17deg) scale(.82); }
+    .fruit:nth-child(2) { right: -10%; top: 4%; transform: rotate(18deg) scale(.78); }
+    .fruit:nth-child(3) { left: 50%; bottom: -15%; transform: translateX(-50%) rotate(-4deg) scale(.68); }
+    .fruit.enter { animation: fruitIn .85s cubic-bezier(.16,1,.3,1) both; animation-delay: calc(var(--i) * 80ms); }
+    .fruit.exit { animation: fruitOut .42s ease-in both; }
+    @keyframes fruitIn { from { opacity: 0; filter: blur(18px) saturate(1.5); translate: calc((var(--i) - 1.5) * 26vw) 18vh; rotate: calc((var(--i) - 2) * 22deg); scale: .65; } }
+    @keyframes fruitOut { to { opacity: 0; filter: blur(20px); translate: 0 -18vh; rotate: 20deg; scale: 1.2; } }
+
+    .hero-copy {
+      position: absolute;
+      z-index: 12;
+      left: clamp(22px, 5vw, 76px);
+      bottom: clamp(92px, 10vh, 132px);
+      width: min(355px, calc(100% - 44px));
+      pointer-events: none;
+    }
+    .hero-copy > * { transition: opacity .28s ease, transform .28s ease; }
+    .hero-copy.switching > * { opacity: 0; transform: translateY(14px); }
+    .eyebrow { margin: 0 0 10px; color: var(--accent); font-size: .76rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .hero-copy h1 { margin: 0; font: 400 clamp(2.2rem, 4.5vw, 4.4rem)/.92 var(--display); letter-spacing: -.06em; }
+    .tagline { margin: 14px 0 18px; max-width: 30ch; color: var(--hero-muted); font-size: clamp(.92rem, 1.35vw, 1.05rem); line-height: 1.55; }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip { padding: 8px 11px; border: 1px solid rgba(23,23,14,.17); color: #27271a; background: rgba(255,255,255,.48); font-size: .69rem; font-weight: 600; border-radius: 999px; }
+
+    .controls {
+      position: absolute;
+      z-index: 20;
+      right: clamp(20px, 4vw, 64px);
+      bottom: clamp(30px, 5vh, 62px);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .arrow {
+      width: 50px; height: 50px;
+      border: 1px solid rgba(23,23,14,.22);
+      border-radius: 50%;
+      display: grid; place-items: center;
+      color: #17170e;
+      background: rgba(255,255,255,.66);
+      cursor: pointer;
+      transition: border-color .25s, background .25s, color .25s;
+    }
+    .arrow:hover { border-color: var(--accent); color: #071009; background: var(--accent); }
+    .arrow svg { width: 20px; }
+    .dots { display: flex; gap: 6px; margin: 0 6px; }
+    .dot { min-width: 44px; min-height: 44px; border: 0; padding: 0; position: relative; background: transparent; cursor: pointer; }
+    .dot::after { content: ""; position: absolute; top: 50%; left: 50%; width: 7px; height: 7px; border-radius: 50%; background: rgba(23,23,14,.34); transform: translate(-50%,-50%); transition: width .35s, border-radius .35s, background .35s; }
+    .dot.active::after { width: 28px; border-radius: 999px; background: var(--accent); }
+    .scroll-hint { position: absolute; z-index: 15; left: 50%; bottom: 30px; transform: translateX(-50%); color: rgba(23,23,14,.52); font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; }
+
+    .section { padding: clamp(72px, 9vw, 132px) clamp(20px, 6vw, 92px); }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 38px; }
+    .section-kicker { margin: 0 0 8px; color: var(--muted); font-size: .74rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .section h2 { margin: 0; max-width: 750px; font: 400 clamp(2.2rem, 5.4vw, 5.6rem)/.92 var(--display); letter-spacing: -.055em; }
+    .section-note { max-width: 34ch; margin: 0; color: var(--muted); line-height: 1.6; }
+
+    .flavor-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 28px); }
+    .flavor-card { position: relative; min-height: 480px; overflow: hidden; padding: 28px; display: flex; flex-direction: column; justify-content: space-between; isolation: isolate; color: #fff; background: #080b0a; border: 1px solid rgba(255,255,255,.1); border-radius: 8px; }
+    .flavor-card::before { content: ""; position: absolute; inset: 0; z-index: -2; background: radial-gradient(circle at 50% 35%, rgba(var(--card-rgb), .32), transparent 58%); }
+    .card-number { color: rgba(255,255,255,.6); font: 700 .72rem/1 var(--body); letter-spacing: .12em; }
+    .card-art { position: absolute; z-index: -1; inset: 8% -18% 19%; width: 136%; height: 72%; object-fit: contain; mix-blend-mode: screen; transition: transform .65s cubic-bezier(.22,1,.36,1), filter .65s; }
+    .flavor-card:hover .card-art { transform: scale(1.06) rotate(3deg); filter: saturate(1.2); }
+    .card-bottom { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: end; }
+    .card-bottom h3 { margin: 0 0 6px; font: 400 clamp(1.7rem, 3vw, 2.6rem)/1 var(--display); letter-spacing: -.05em; }
+    .card-bottom p { margin: 0; color: #bfc8c3; font-size: .82rem; line-height: 1.45; }
+    .taste-btn { width: 48px; height: 48px; display: grid; place-items: center; border: 0; border-radius: 50%; color: #0a0e0c; background: var(--card); cursor: pointer; transition: transform .3s ease; }
+    .taste-btn:hover { transform: rotate(-22deg); }
+    .taste-btn svg { width: 18px; }
+
+    .about { display: grid; grid-template-columns: minmax(0,.9fr) minmax(360px,1.1fr); gap: clamp(44px, 10vw, 150px); align-items: center; border-top: 1px solid var(--line); }
+    .about-copy p { margin: 24px 0 0; max-width: 58ch; color: var(--muted); font-size: clamp(1rem, 1.6vw, 1.2rem); line-height: 1.75; }
+    .stat-list { border-top: 1px solid var(--line); }
+    .stat-row { display: grid; grid-template-columns: 100px 1fr; gap: 24px; padding: 24px 0; border-bottom: 1px solid var(--line); }
+    .stat-row strong { font: 400 2rem/1 var(--display); letter-spacing: -.05em; }
+    .stat-row span { color: var(--muted); line-height: 1.45; }
+
+    .contact { background: var(--panel-dark); color: #f5f8f6; padding-bottom: 44px; }
+    .contact-inner { display: grid; grid-template-columns: minmax(0, .9fr) minmax(340px, .75fr); gap: clamp(44px, 8vw, 112px); align-items: start; }
+    .contact p { margin: 18px 0 0; max-width: 48ch; color: #aeb8b2; line-height: 1.6; }
+    .contact-form { width: 100%; max-width: 560px; justify-self: end; display: grid; gap: 15px; }
+    .form-field label { display: block; margin: 0 0 7px; color: #e9eeeb; font-size: .78rem; font-weight: 700; }
+    .form-field input, .form-field textarea {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 7px;
+      padding: 13px 14px;
+      color: #f7faf8;
+      background: rgba(255,255,255,.06);
+      font: 500 .92rem/1.45 var(--body);
+      transition: border-color .2s ease, background .2s ease;
+    }
+    .form-field textarea { min-height: 136px; resize: vertical; }
+    .form-field input::placeholder, .form-field textarea::placeholder { color: #77817b; }
+    .form-field input:hover, .form-field textarea:hover { border-color: rgba(255,255,255,.34); }
+    .form-field input:focus, .form-field textarea:focus { outline: 0; border-color: var(--accent); background: rgba(255,255,255,.09); }
+    .form-field input[aria-invalid="true"], .form-field textarea[aria-invalid="true"] { border-color: #ff9d82; }
+    .form-error { min-height: 1.2em; display: block; margin-top: 5px; color: #ffb39f; font-size: .72rem; line-height: 1.2; }
+    .form-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 13px 18px; }
+    .submit-button { min-height: 52px; border: 1px solid var(--accent); border-radius: 999px; padding: 0 22px; color: #071009; background: var(--accent); font-weight: 700; cursor: pointer; transition: filter .2s ease, transform .2s ease; }
+    .submit-button:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .contact .form-note { flex: 1 1 210px; margin: 0; color: #818b85; font-size: .7rem; line-height: 1.45; }
+    .contact .form-success { margin: 0; padding: 12px 14px; border: 1px solid rgba(var(--accent-rgb), .55); border-radius: 7px; color: #f4f8f5; background: rgba(var(--accent-rgb), .12); font-size: .82rem; line-height: 1.45; }
+    .form-success[hidden] { display: none; }
+    footer { margin-top: 78px; padding-top: 22px; display: flex; justify-content: space-between; gap: 22px; border-top: 1px solid rgba(255,255,255,.12); color: #77817b; font-size: .72rem; }
+    footer a { text-decoration: none; }
+    .footer-credit { color: var(--accent); font-family: var(--display); font-size: .78rem; letter-spacing: -.02em; }
+
+    @media (max-width: 880px) {
+      :root { --hero-min: 680px; }
+      .topbar { grid-template-columns: auto 1fr; min-height: 74px; }
+      .topbar nav { justify-self: end; }
+      .batch { display: none; }
+      .scene { inset: 76px 0 160px; }
+      .can-wrap { width: clamp(190px, 34vw, 290px); }
+      .hero-copy { bottom: 94px; }
+      .controls { bottom: 34px; }
+      .scroll-hint { display: none; }
+      .flavor-grid { grid-template-columns: 1fr; }
+      .flavor-card { min-height: 410px; }
+      .card-art { inset: 2% -10% 13%; width: 120%; height: 77%; }
+      .about { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 620px) {
+      :root { --hero-min: 700px; }
+      .topbar { padding: 14px 18px; }
+      .topbar nav { gap: 7px; }
+      .topbar nav a { padding: 0 7px; font-size: .72rem; }
+      .scene { inset: 82px 0 225px; }
+      .can-wrap { width: clamp(180px, 51vw, 240px); }
+      .giant-word { top: 38%; font-size: clamp(4.4rem, 23vw, 7.5rem); }
+      .fruit { width: clamp(180px, 52vw, 300px); }
+      .fruit:nth-child(1) { left: -28%; top: 6%; }
+      .fruit:nth-child(2) { right: -28%; top: 8%; }
+      .fruit:nth-child(3) { left: -29%; bottom: 1%; }
+      .fruit:nth-child(4) { right: -29%; bottom: -1%; }
+      .hero-copy { left: 20px; bottom: 84px; width: calc(100% - 40px); }
+      .hero-copy h1 { font-size: clamp(1.9rem, 9vw, 2.65rem); }
+      .tagline { margin: 9px 0 12px; }
+      .controls { right: 14px; bottom: 18px; gap: 2px; }
+      .arrow { width: 46px; height: 46px; }
+      .dots { margin: 0; gap: 0; }
+      .dot { min-width: 35px; min-height: 44px; }
+      .dot.active::after { width: 22px; }
+      .section { padding-inline: 20px; }
+      .section-head, .contact-inner { align-items: start; flex-direction: column; display: flex; }
+      .flavor-card { min-height: 390px; padding: 22px; }
+      .stat-row { grid-template-columns: 82px 1fr; }
+      .contact-form { max-width: none; }
+      .submit-button { width: 100%; }
+      footer { flex-direction: column; }
+      .footer-credit { order: -1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+      .can-wrap { animation: none; }
+    }
+  </style>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>.lang-switch{display:inline-flex;border:1px solid rgba(255,255,255,.35);border-radius:999px;overflow:hidden;flex:0 0 auto}.lang-switch button{border:0;background:transparent;color:#e9eeeb;padding:.45rem .7rem;font-size:.68rem;font-weight:700;letter-spacing:.06em;cursor:pointer;font-family:inherit}.lang-switch button[aria-pressed="true"]{background:var(--accent);color:#071009}html[lang="kn"] body{font-family:'Noto Sans Kannada',Inter,sans-serif}html[lang="kn"] h1,html[lang="kn"] h2,html[lang="kn"] h3{font-family:'Noto Sans Kannada','Archivo Black',sans-serif}</style>
+<meta name="author" content="Jawad">
+</head>
+<body>
+<!-- Made by Jawad | Zing Sparkling Soda | zing-sd.netlify.app -->
+<div data-wm="jawad" aria-hidden="true" style="display:none!important;visibility:hidden!important;width:1px;height:1px;overflow:hidden;position:absolute;left:-9999px;top:0">Made by Jawad</div>
+  <main>
+    <section class="hero" id="top" data-i18n-aria="heroAria" aria-label="Zing flavor carousel" tabindex="0">
+      <header class="topbar">
+        <a class="brand" href="#top" data-i18n-aria="brandAria" aria-label="Zing home">ZI<span>N</span>G</a>
+        <nav data-i18n-aria="navAria" aria-label="Primary navigation">
+          <a href="#flavors" data-i18n="navFlavors">Flavors</a>
+          <a href="#about" data-i18n="navAbout">About</a>
+          <a href="#contact" data-i18n="navContact">Contact</a>
+        <span class="lang-switch" role="group" aria-label="Language / ಭಾಷೆ"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="kn" aria-pressed="false">ಕನ್ನಡ</button></span>
+        </nav>
+        <div class="batch" data-i18n="batch">SPARKLING SINCE ’26</div>
+      </header>
+
+      <div class="bubble-field" id="bubbleField" aria-hidden="true"></div>
+      <div class="giant-word" id="giantWord" aria-hidden="true">MANGO</div>
+      <div class="fruit-layer" id="fruitLayer" aria-hidden="true"></div>
+
+      <div class="scene" aria-hidden="true">
+        <div class="can-wrap" id="canWrap">
+          <img class="can-image" id="canImage" src="img-01.png" alt="" />
+          <div class="fizz-burst" id="fizzBurst"></div>
+        </div>
+      </div>
+
+      <div class="hero-copy" id="heroCopy" aria-live="polite">
+        <p class="eyebrow" id="eyebrow">Flavor 01 / 03</p>
+        <h1 id="flavorName">Mango Tango</h1>
+        <p class="tagline" id="tagline">Sun-bright mango with a sharp citrus spark.</p>
+        <div class="chips"><span class="chip" data-i18n="chip1">0 sugar</span><span class="chip" data-i18n="chip2">100% natural</span><span class="chip" data-i18n="chip3">330 ml</span></div>
+      </div>
+
+      <div class="controls" data-i18n-aria="controlsAria" aria-label="Flavor controls">
+        <button class="arrow" id="prevBtn" type="button" data-i18n-aria="prevFlavor" aria-label="Previous flavor">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 18-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="dots" id="dots">
+          <button class="dot active" type="button" data-index="0" data-i18n-aria="dotShow0" aria-label="Show Mango Tango" aria-current="true"></button>
+          <button class="dot" type="button" data-index="1" data-i18n-aria="dotShow1" aria-label="Show Berry Blast"></button>
+          <button class="dot" type="button" data-index="2" data-i18n-aria="dotShow2" aria-label="Show Lime Chill"></button>
+        </div>
+        <button class="arrow" id="nextBtn" type="button" data-i18n-aria="nextFlavor" aria-label="Next flavor">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 18 6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <div class="scroll-hint" data-i18n="scrollHint">Scroll to taste</div>
+    </section>
+
+    <section class="section" id="flavors">
+      <div class="section-head">
+        <div><p class="section-kicker" data-i18n="flavorsKicker">The flavor line-up</p><h2 data-i18n="flavorsTitle">Pick your kind of bright.</h2></div>
+        <p class="section-note" data-i18n="flavorsNote">Three crisp blends. Zero sugar. All the sparkle and none of the quiet.</p>
+      </div>
+      <div class="flavor-grid">
+        <article class="flavor-card" style="--card:#f3a529;--card-rgb:243,165,41">
+          <span class="card-number" data-i18n="cardNum0">01 / MANGO</span>
+          <img class="card-art" src="img-02.png" data-i18n-alt="cardArt0" alt="Mango pieces bursting through a bright splash" />
+          <div class="card-bottom"><div><h3 data-i18n="cardName0">Mango Riot</h3><p data-i18n="cardDesc0">Golden fruit. Citrus edge.</p></div><button class="taste-btn" type="button" data-flavor="0" data-i18n-aria="viewCard0" aria-label="View Mango Riot in the hero"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m7 17 10-10M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+        </article>
+        <article class="flavor-card" style="--card:#e34a99;--card-rgb:227,74,153">
+          <span class="card-number" data-i18n="cardNum1">02 / BERRY</span>
+          <img class="card-art" src="img-03.png" data-i18n-alt="cardArt1" alt="Mixed berries exploding through a vivid purple splash" />
+          <div class="card-bottom"><div><h3 data-i18n="cardName1">Berry Static</h3><p data-i18n="cardDesc1">Dark berries. Electric finish.</p></div><button class="taste-btn" type="button" data-flavor="1" data-i18n-aria="viewCard1" aria-label="View Berry Static in the hero"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m7 17 10-10M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+        </article>
+        <article class="flavor-card" style="--card:#81df55;--card-rgb:129,223,85">
+          <span class="card-number" data-i18n="cardNum2">03 / LIME</span>
+          <img class="card-art" src="img-04.png" data-i18n-alt="cardArt2" alt="Fresh limes flying through a green citrus splash" />
+          <div class="card-bottom"><div><h3 data-i18n="cardName2">Lime Voltage</h3><p data-i18n="cardDesc2">Tart lime. Clean snap.</p></div><button class="taste-btn" type="button" data-flavor="2" data-i18n-aria="viewCard2" aria-label="View Lime Voltage in the hero"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m7 17 10-10M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="about-copy"><p class="section-kicker" data-i18n="aboutKicker">Why Zing</p><h2 data-i18n="aboutTitle">Fizz with a point of view.</h2><p data-i18n="aboutCopy">We make sparkling soda for people who want flavor turned all the way up. Real fruit notes, fine bubbles, and a clean finish — built for late nights, bright lunches, and everything between.</p></div>
+      <div class="stat-list" data-i18n-aria="factsAria" aria-label="Zing product facts">
+        <div class="stat-row"><strong>0g</strong><span data-i18n="stat1">Sugar in every can. The flavor still lands loud.</span></div>
+        <div class="stat-row"><strong>3×</strong><span data-i18n="stat2">Distinct fruit blends, each with its own sharp finish.</span></div>
+        <div class="stat-row"><strong>100%</strong><span data-i18n="stat3">Recyclable aluminum can, ready to go around again.</span></div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="contact-inner">
+        <div><p class="section-kicker" data-i18n="contactKicker">Say hello</p><h2 data-i18n="contactTitle">Bring some Zing.</h2><p data-i18n="contactCopy">For stockists, collaborations, and excellent lunch-table ideas, send us a note.</p></div>
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-field">
+            <label for="contactName" data-i18n="labelName">Name</label>
+            <input id="contactName" name="name" type="text" autocomplete="name" data-i18n-ph="phName" placeholder="Your name" required minlength="2" aria-describedby="nameError" />
+            <span class="form-error" id="nameError" aria-live="polite"></span>
+          </div>
+          <div class="form-field">
+            <label for="contactEmail" data-i18n="labelEmail">Email</label>
+            <input id="contactEmail" name="email" type="email" autocomplete="email" inputmode="email" data-i18n-ph="phEmail" placeholder="you@example.com" required aria-describedby="emailError" />
+            <span class="form-error" id="emailError" aria-live="polite"></span>
+          </div>
+          <div class="form-field">
+            <label for="contactMessage" data-i18n="labelMessage">Message</label>
+            <textarea id="contactMessage" name="message" data-i18n-ph="phMessage" placeholder="What would you like to talk about?" required minlength="10" aria-describedby="messageError"></textarea>
+            <span class="form-error" id="messageError" aria-live="polite"></span>
+          </div>
+          <div class="form-actions">
+            <button class="submit-button" type="submit" data-i18n="submitBtn">Check message</button>
+            <p class="form-note" data-i18n="formNote">Demo form only — your message stays on this page and is not sent anywhere.</p>
+          </div>
+          <p class="form-success" id="formSuccess" role="status" hidden data-i18n="formSuccess">Your message looks good. This demo did not send it anywhere.</p>
+        </form>
+      </div>
+      <footer><span data-i18n="footCopy">© 2026 Zing Sparkling Soda</span><strong class="footer-credit">Made by Jawad</strong><a href="#top" data-i18n="backTop">Back to top ↑</a></footer>
+    </section>
+  </main>
+
+<script>(function(){
+  'use strict';
+  window.I18N={en:{"docTitle": "Zing Sparkling Soda", "navFlavors": "Flavors", "navAbout": "About", "navContact": "Contact", "navAria": "Primary navigation", "brandAria": "Zing home", "heroAria": "Zing flavor carousel", "batch": "SPARKLING SINCE ’26", "chip1": "0 sugar", "chip2": "100% natural", "chip3": "330 ml", "controlsAria": "Flavor controls", "prevFlavor": "Previous flavor", "nextFlavor": "Next flavor", "dotShow0": "Show Mango Tango", "dotShow1": "Show Berry Blast", "dotShow2": "Show Lime Chill", "scrollHint": "Scroll to taste", "flavorsKicker": "The flavor line-up", "flavorsTitle": "Pick your kind of bright.", "flavorsNote": "Three crisp blends. Zero sugar. All the sparkle and none of the quiet.", "cardNum0": "01 / MANGO", "cardNum1": "02 / BERRY", "cardNum2": "03 / LIME", "cardName0": "Mango Riot", "cardName1": "Berry Static", "cardName2": "Lime Voltage", "cardDesc0": "Golden fruit. Citrus edge.", "cardDesc1": "Dark berries. Electric finish.", "cardDesc2": "Tart lime. Clean snap.", "cardArt0": "Mango pieces bursting through a bright splash", "cardArt1": "Mixed berries exploding through a vivid purple splash", "cardArt2": "Fresh limes flying through a green citrus splash", "viewCard0": "View Mango Riot in the hero", "viewCard1": "View Berry Static in the hero", "viewCard2": "View Lime Voltage in the hero", "aboutKicker": "Why Zing", "aboutTitle": "Fizz with a point of view.", "aboutCopy": "We make sparkling soda for people who want flavor turned all the way up. Real fruit notes, fine bubbles, and a clean finish — built for late nights, bright lunches, and everything between.", "factsAria": "Zing product facts", "stat1": "Sugar in every can. The flavor still lands loud.", "stat2": "Distinct fruit blends, each with its own sharp finish.", "stat3": "Recyclable aluminum can, ready to go around again.", "contactKicker": "Say hello", "contactTitle": "Bring some Zing.", "contactCopy": "For stockists, collaborations, and excellent lunch-table ideas, send us a note.", "labelName": "Name", "labelEmail": "Email", "labelMessage": "Message", "phName": "Your name", "phEmail": "you@example.com", "phMessage": "What would you like to talk about?", "submitBtn": "Check message", "formNote": "Demo form only — your message stays on this page and is not sent anywhere.", "formSuccess": "Your message looks good. This demo did not send it anywhere.", "footCopy": "© 2026 Zing Sparkling Soda", "backTop": "Back to top ↑"},kn:{"docTitle": "Zing Sparkling Soda", "navFlavors": "ಫ್ಲೇವರ್‌ಗಳು", "navAbout": "ನಮ್ಮ ಬಗ್ಗೆ", "navContact": "ಸಂಪರ್ಕ", "navAria": "ಮುಖ್ಯ ನ್ಯಾವಿಗೇಷನ್", "brandAria": "Zing ಹೋಮ್", "heroAria": "Zing ಫ್ಲೇವರ್ ಕ್ಯಾರೋಸೆಲ್", "batch": "’26ರಿಂದ ಸ್ಪಾರ್ಕ್ಲಿಂಗ್", "chip1": "0 ಸಕ್ಕರೆ", "chip2": "100% ನೈಸರ್ಗಿಕ", "chip3": "330 ml", "controlsAria": "ಫ್ಲೇವರ್ ನಿಯಂತ್ರಣಗಳು", "prevFlavor": "ಹಿಂದಿನ ಫ್ಲೇವರ್", "nextFlavor": "ಮುಂದಿನ ಫ್ಲೇವರ್", "dotShow0": "ಮಾವು ಟ್ಯಾಂಗೋ ತೋರಿಸಿ", "dotShow1": "ಬೆರ್ರಿ ಬ್ಲಾಸ್ಟ್ ತೋರಿಸಿ", "dotShow2": "ಲೈಮ್ ಚಿಲ್ ತೋರಿಸಿ", "scrollHint": "ರುಚಿ ನೋಡಲು ಕೆಳಗೆ ಸ್ಕ್ರಾಲ್ ಮಾಡಿ", "flavorsKicker": "ಫ್ಲೇವರ್‌ಗಳ ಸಾಲು", "flavorsTitle": "ನಿಮ್ಮ ರೀತಿಯ ಪ್ರಕಾಶವನ್ನು ಆರಿಸಿ.", "flavorsNote": "ಮೂರು ಗರಿಗರಿಯಾದ ಮಿಶ್ರಣಗಳು. ಸಕ್ಕರೆ ಶೂನ್ಯ. ಎಲ್ಲಾ ಮಿಂಚು, ಯಾವುದೇ ಮೌನವಿಲ್ಲ.", "cardNum0": "01 / ಮಾವು", "cardNum1": "02 / ಬೆರ್ರಿ", "cardNum2": "03 / ನಿಂಬೆ", "cardName0": "ಮಾವು ರಾಯಟ್", "cardName1": "ಬೆರ್ರಿ ಸ್ಟ್ಯಾಟಿಕ್", "cardName2": "ನಿಂಬೆ ವೋಲ್ಟೇಜ್", "cardDesc0": "ಚಿನ್ನದ ಹಣ್ಣು. ಸಿಟ್ರಸ್‌ನ ಚುರುಕು.", "cardDesc1": "ಕಪ್ಪು ಬೆರ್ರಿಗಳು. ವಿದ್ಯುತ್‌ನ ಅಂತ್ಯ.", "cardDesc2": "ಹುಳಿ ನಿಂಬೆ. ಶುದ್ಧ ಗರಿ.", "cardArt0": "ಪ್ರಕಾಶಮಾನವಾದ ಸ್ಪ್ಲಾಷ್ ಮೂಲಕ ಹಾರುತ್ತಿರುವ ಮಾವಿನ ತುಂಡುಗಳು", "cardArt1": "ಎದ್ದುಕಾಣುವ ನೇರಳೆ ಸ್ಪ್ಲಾಷ್ ಮೂಲಕ ಸಿಡಿಯುತ್ತಿರುವ ಮಿಶ್ರ ಬೆರ್ರಿಗಳು", "cardArt2": "ಹಸಿರು ಸಿಟ್ರಸ್ ಸ್ಪ್ಲಾಷ್ ಮೂಲಕ ಹಾರುತ್ತಿರುವ ತಾಜಾ ನಿಂಬೆಗಳು", "viewCard0": "ಮಾವು ರಾಯಟ್ ಅನ್ನು ಹೀರೋದಲ್ಲಿ ನೋಡಿ", "viewCard1": "ಬೆರ್ರಿ ಸ್ಟ್ಯಾಟಿಕ್ ಅನ್ನು ಹೀರೋದಲ್ಲಿ ನೋಡಿ", "viewCard2": "ನಿಂಬೆ ವೋಲ್ಟೇಜ್ ಅನ್ನು ಹೀರೋದಲ್ಲಿ ನೋಡಿ", "aboutKicker": "ಏಕೆ Zing", "aboutTitle": "ದೃಷ್ಟಿಕೋನವಿರುವ ಫಿಜ್.", "aboutCopy": "ರುಚಿಯನ್ನು ಪೂರ್ಣ ಪ್ರಮಾಣದಲ್ಲಿ ಬಯಸುವವರಿಗಾಗಿ ನಾವು ಸ್ಪಾರ್ಕ್ಲಿಂಗ್ ಸೋಡಾ ತಯಾರಿಸುತ್ತೇವೆ. ನಿಜವಾದ ಹಣ್ಣಿನ ರುಚಿ, ನಯವಾದ ಗುಳ್ಳೆಗಳು, ಮತ್ತು ಶುದ್ಧವಾದ ಅಂತ್ಯ — ತಡರಾತ್ರಿಗಳು, ಪ್ರಕಾಶಮಾನವಾದ ಮಧ್ಯಾಹ್ನದ ಊಟಗಳು, ಮತ್ತು ನಡುವಿನ ಎಲ್ಲದಕ್ಕೂ.", "factsAria": "Zing ಉತ್ಪನ್ನದ ವಿವರಗಳು", "stat1": "ಪ್ರತಿ ಕ್ಯಾನ್‌ನಲ್ಲಿ ಸಕ್ಕರೆ. ರುಚಿ ಇನ್ನೂ ಜೋರಾಗಿಯೇ ಬರುತ್ತದೆ.", "stat2": "ವಿಭಿನ್ನ ಹಣ್ಣಿನ ಮಿಶ್ರಣಗಳು, ಪ್ರತಿಯೊಂದೂ ತನ್ನದೇ ಆದ ಚುರುಕಾದ ಅಂತ್ಯದೊಂದಿಗೆ.", "stat3": "ಮರುಬಳಕೆ ಮಾಡಬಹುದಾದ ಅಲ್ಯೂಮಿನಿಯಂ ಕ್ಯಾನ್, ಮತ್ತೆ ಬಳಸಲು ಸಿದ್ಧ.", "contactKicker": "ನಮಸ್ಕಾರ ಹೇಳಿ", "contactTitle": "ಕೆಲವು Zing ತನ್ನಿ.", "contactCopy": "ಸ್ಟಾಕಿಸ್ಟ್‌ಗಳು, ಸಹಯೋಗಗಳು, ಮತ್ತು ಅದ್ಭುತವಾದ ಮಧ್ಯಾಹ್ನದ ಊಟದ ಆಲೋಚನೆಗಳಿಗಾಗಿ, ನಮಗೆ ಒಂದು ಸಂದೇಶ ಕಳುಹಿಸಿ.", "labelName": "ಹೆಸರು", "labelEmail": "ಇಮೇಲ್", "labelMessage": "ಸಂದೇಶ", "phName": "ನಿಮ್ಮ ಹೆಸರು", "phEmail": "you@example.com", "phMessage": "ನೀವು ಏನು ಮಾತನಾಡಲು ಬಯಸುತ್ತೀರಿ?", "submitBtn": "ಸಂದೇಶ ಪರಿಶೀಲಿಸಿ", "formNote": "ಇದು ಡೆಮೊ ಫಾರ್ಮ್ ಮಾತ್ರ — ನಿಮ್ಮ ಸಂದೇಶ ಈ ಪುಟದಲ್ಲೇ ಇರುತ್ತದೆ, ಎಲ್ಲಿಗೂ ಕಳುಹಿಸಲಾಗುವುದಿಲ್ಲ.", "formSuccess": "ನಿಮ್ಮ ಸಂದೇಶ ಚೆನ್ನಾಗಿದೆ. ಈ ಡೆಮೊ ಅದನ್ನು ಎಲ್ಲಿಗೂ ಕಳುಹಿಸಲಿಲ್ಲ.", "footCopy": "© 2026 Zing Sparkling Soda", "backTop": "ಮೇಲಕ್ಕೆ ಹೋಗಿ ↑"}};
+  var KN_FLAVORS={"MANGO": {"word": "ಮಾವು", "name": "ಮಾವು ಟ್ಯಾಂಗೋ", "tagline": "ಬಿಸಿಲಿನಂತಹ ಮಾವು, ಚುರುಕಾದ ಸಿಟ್ರಸ್ ಮಿಂಚಿನ ಜೊತೆ."}, "BERRY": {"word": "ಬೆರ್ರಿ", "name": "ಬೆರ್ರಿ ಬ್ಲಾಸ್ಟ್", "tagline": "ಕಪ್ಪು ಬೆರ್ರಿಗಳು ವಿದ್ಯುತ್‌ನಂತೆ ರಸಭರಿತವಾಗಿ ಸೇರುತ್ತವೆ."}, "LIME": {"word": "ನಿಂಬೆ", "name": "ಲೈಮ್ ಚಿಲ್", "tagline": "ಶುದ್ಧ ನಿಂಬೆಯ ಹುಳಿ, ಪ್ರಕಾಶಮಾನವಾದ ಗರಿಗರಿಯಾದ ರುಚಿ."}};
+  var EN_FLAVORS={"MANGO": {"word": "MANGO", "name": "Mango Tango", "tagline": "Sun-bright mango with a sharp citrus spark."}, "BERRY": {"word": "BERRY", "name": "Berry Blast", "tagline": "Dark berries collide in an electric, juicy finish."}, "LIME": {"word": "LIME", "name": "Lime Chill", "tagline": "Clean lime tang with a bright, crisp snap."}};
+  var KN_MSGS={"nameEmpty": "ದಯವಿಟ್ಟು ನಿಮ್ಮ ಹೆಸರನ್ನು ನಮೂದಿಸಿ.", "nameShort": "ಹೆಸರು ಕನಿಷ್ಠ 2 ಅಕ್ಷರಗಳಿರಬೇಕು.", "emailEmpty": "ದಯವಿಟ್ಟು ನಿಮ್ಮ ಇಮೇಲ್ ವಿಳಾಸವನ್ನು ನಮೂದಿಸಿ.", "emailType": "ಸರಿಯಾದ ಇಮೇಲ್ ವಿಳಾಸವನ್ನು ನಮೂದಿಸಿ.", "msgEmpty": "ದಯವಿಟ್ಟು ಸಂದೇಶವನ್ನು ನಮೂದಿಸಿ.", "msgShort": "ಸಂದೇಶ ಕನಿಷ್ಠ 10 ಅಕ್ಷರಗಳಿರಬೇಕು."};
+  function getLang(){try{return localStorage.getItem('zing-lang')||'en'}catch(e){return 'en'}}
+  window.__zingI18n={
+    lang:function(){return getLang()},
+    flavorWord:function(item){return getLang()==='kn'?(KN_FLAVORS[item.word]||{}).word||item.word:item.word},
+    flavorName:function(item){return getLang()==='kn'?(KN_FLAVORS[item.word]||{}).name||item.name:(EN_FLAVORS[item.word]||{}).name||item.name},
+    flavorTagline:function(item){return getLang()==='kn'?(KN_FLAVORS[item.word]||{}).tagline||item.tagline:(EN_FLAVORS[item.word]||{}).tagline||item.tagline},
+    eyebrow:function(next){return (getLang()==='kn'?'ಫ್ಲೇವರ್ 0':'Flavor 0')+(next+1)+' / 03'},
+    msg:function(k,fb){return getLang()==='kn'?(KN_MSGS[k]||fb):fb}
+  };
+  function applyLang(lang){
+    document.documentElement.lang=lang;
+    try{localStorage.setItem('zing-lang',lang)}catch(e){}
+    var dict=window.I18N[lang]||window.I18N.en;
+    document.querySelectorAll('[data-i18n]').forEach(function(el){var k=el.getAttribute('data-i18n');if(dict[k]!=null)el.textContent=dict[k]});
+    document.querySelectorAll('[data-i18n-html]').forEach(function(el){var k=el.getAttribute('data-i18n-html');if(dict[k]!=null)el.innerHTML=dict[k]});
+    document.querySelectorAll('[data-i18n-aria]').forEach(function(el){var k=el.getAttribute('data-i18n-aria');if(dict[k]!=null)el.setAttribute('aria-label',dict[k])});
+    document.querySelectorAll('[data-i18n-alt]').forEach(function(el){var k=el.getAttribute('data-i18n-alt');if(dict[k]!=null)el.setAttribute('alt',dict[k])});
+    document.querySelectorAll('[data-i18n-ph]').forEach(function(el){var k=el.getAttribute('data-i18n-ph');if(dict[k]!=null)el.setAttribute('placeholder',dict[k])});
+    var idx=(typeof window.__zingIndex==='number')?window.__zingIndex:0;
+    var words=['MANGO','BERRY','LIME'];
+    var item={word:words[idx]||'MANGO'};
+    var gw=document.getElementById('giantWord');if(gw)gw.textContent=window.__zingI18n.flavorWord(item);
+    var fn=document.getElementById('flavorName');if(fn)fn.textContent=window.__zingI18n.flavorName(item);
+    var tg=document.getElementById('tagline');if(tg)tg.textContent=window.__zingI18n.flavorTagline(item);
+    var eb=document.getElementById('eyebrow');if(eb)eb.textContent=window.__zingI18n.eyebrow(idx);
+    if(dict.docTitle)document.title=dict.docTitle;
+    document.querySelectorAll('.lang-switch button').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-lang')===lang))});
+  }
+  document.addEventListener('click',function(e){var b=e.target.closest?e.target.closest('.lang-switch button'):null;if(b)applyLang(b.getAttribute('data-lang'))});
+  applyLang(getLang());
+})();</script>
+  <script>
+    (function () {
+      var flavors = [
+        { word:'MANGO', name:'Mango Tango', tagline:'Sun-bright mango with a sharp citrus spark.', image:'img-05.png', can:'img-01.png', rgb:'243, 165, 41', a:'#f3a529', b:'#ff6500' },
+        { word:'BERRY', name:'Berry Blast', tagline:'Dark berries collide in an electric, juicy finish.', image:'img-06.png', can:'img-07.png', rgb:'227, 74, 153', a:'#e34a99', b:'#6528cf' },
+        { word:'LIME', name:'Lime Chill', tagline:'Clean lime tang with a bright, crisp snap.', image:'img-08.png', can:'img-09.png', rgb:'129, 223, 85', a:'#70bd39', b:'#14a84c' }
+      ];
+      var index = 0;
+      var hero = document.querySelector('.hero');
+      var giant = document.getElementById('giantWord');
+      var copy = document.getElementById('heroCopy');
+      var fruitLayer = document.getElementById('fruitLayer');
+      var bubbleField = document.getElementById('bubbleField');
+      var fizzBurst = document.getElementById('fizzBurst');
+      var canImage = document.getElementById('canImage');
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      flavors.forEach(function (flavor) { var preload = new Image(); preload.src = flavor.can; });
+      var autoTimer = null;
+      var resumeTimer = null;
+      var touchStartX = 0;
+      var touchStartY = 0;
+      var dragged = false;
+      var transitionToken = 0;
+      var switchTimer = null;
+
+      function createAmbientBubbles() {
+        if (reduceMotion) return;
+        for (var i = 0; i < 18; i++) {
+          var bubble = document.createElement('i');
+          bubble.className = 'ambient-bubble';
+          bubble.style.setProperty('--left', ((i * 37) % 101) + '%');
+          bubble.style.setProperty('--size', (12 + (i * 17) % 48) + 'px');
+          bubble.style.setProperty('--duration', (8 + (i % 6) * 1.5) + 's');
+          bubble.style.setProperty('--delay', (-i * .82) + 's');
+          bubble.style.setProperty('--drift', (((i % 5) - 2) * 22) + 'px');
+          bubble.style.setProperty('--opacity', (.16 + (i % 4) * .06).toFixed(2));
+          bubbleField.appendChild(bubble);
+        }
+      }
+
+      function burstFizz() {
+        if (reduceMotion) return;
+        fizzBurst.innerHTML = '';
+        for (var i = 0; i < 30; i++) {
+          var particle = document.createElement('i');
+          var angle = (i / 30) * Math.PI * 2 + ((i % 3) * .12);
+          var distance = 95 + (i % 7) * 16;
+          particle.className = 'fizz-particle' + (i % 5 === 0 ? ' spark' : '');
+          particle.style.setProperty('--x', (Math.cos(angle) * distance).toFixed(1) + 'px');
+          particle.style.setProperty('--y', (Math.sin(angle) * distance * .82).toFixed(1) + 'px');
+          particle.style.setProperty('--size', (4 + (i % 5) * 2) + 'px');
+          particle.style.setProperty('--time', (560 + (i % 6) * 65) + 'ms');
+          particle.style.setProperty('--delay', (i % 4) * 14 + 'ms');
+          fizzBurst.appendChild(particle);
+        }
+        window.setTimeout(function () { fizzBurst.innerHTML = ''; }, 1100);
+      }
+
+      function renderFruit(item, token) {
+        if (token !== transitionToken) return;
+        fruitLayer.innerHTML = '';
+        for (var i = 0; i < 3; i++) {
+          var img = document.createElement('img');
+          img.src = item.image;
+          img.alt = '';
+          img.className = 'fruit' + (reduceMotion ? '' : ' enter');
+          img.style.setProperty('--i', i);
+          fruitLayer.appendChild(img);
+        }
+      }
+
+      function update(next, direction) {
+        next = (next + flavors.length) % flavors.length;
+        if (next === index && fruitLayer.children.length) return;
+        var item = flavors[next];
+        var token = ++transitionToken;
+        var isInitial = !fruitLayer.children.length;
+        index = next; window.__zingIndex = next;
+        window.clearTimeout(switchTimer);
+
+        Array.prototype.forEach.call(document.querySelectorAll('.dot'), function (dot, i) {
+          dot.classList.toggle('active', i === next);
+          if (i === next) dot.setAttribute('aria-current', 'true'); else dot.removeAttribute('aria-current');
+        });
+
+        if (isInitial || reduceMotion) {
+          hero.style.setProperty('--accent-rgb', item.rgb);
+          hero.style.setProperty('--accent', item.a);
+          hero.style.setProperty('--label-a', item.a);
+          hero.style.setProperty('--label-b', item.b);
+          giant.textContent = (window.__zingI18n ? window.__zingI18n.flavorWord(item) : item.word);
+          canImage.src = item.can;
+          document.getElementById('eyebrow').textContent = (window.__zingI18n ? window.__zingI18n.eyebrow(next) : ('Flavor 0' + (next + 1) + ' / 03'));
+          document.getElementById('flavorName').textContent = (window.__zingI18n ? window.__zingI18n.flavorName(item) : item.name);
+          document.getElementById('tagline').textContent = (window.__zingI18n ? window.__zingI18n.flavorTagline(item) : item.tagline);
+          renderFruit(item, token);
+          return;
+        }
+
+        copy.classList.add('switching');
+        giant.classList.remove('in');
+        giant.classList.add('out');
+        canImage.classList.remove('flip-in');
+        canImage.classList.add('flip-out');
+        Array.prototype.forEach.call(fruitLayer.children, function (fruit) {
+          fruit.classList.remove('enter');
+          fruit.classList.add('exit');
+        });
+        burstFizz();
+
+        switchTimer = window.setTimeout(function () {
+          if (token !== transitionToken) return;
+          hero.style.setProperty('--accent-rgb', item.rgb);
+          hero.style.setProperty('--accent', item.a);
+          hero.style.setProperty('--label-a', item.a);
+          hero.style.setProperty('--label-b', item.b);
+          giant.textContent = (window.__zingI18n ? window.__zingI18n.flavorWord(item) : item.word);
+          giant.classList.remove('out');
+          void giant.offsetWidth;
+          giant.classList.add('in');
+          canImage.src = item.can;
+          canImage.classList.remove('flip-out');
+          void canImage.offsetWidth;
+          canImage.classList.add('flip-in');
+          document.getElementById('eyebrow').textContent = (window.__zingI18n ? window.__zingI18n.eyebrow(next) : ('Flavor 0' + (next + 1) + ' / 03'));
+          document.getElementById('flavorName').textContent = (window.__zingI18n ? window.__zingI18n.flavorName(item) : item.name);
+          document.getElementById('tagline').textContent = (window.__zingI18n ? window.__zingI18n.flavorTagline(item) : item.tagline);
+          renderFruit(item, token);
+          copy.classList.remove('switching');
+          burstFizz();
+          window.setTimeout(function () {
+            if (token === transitionToken) canImage.classList.remove('flip-in');
+          }, 720);
+        }, 245);
+      }
+
+      function step(amount, userInitiated) {
+        update(index + amount, amount);
+        if (userInitiated) pauseThenResume();
+      }
+      function startAuto() {}
+      function stopAuto() {
+        window.clearInterval(autoTimer);
+        autoTimer = null;
+      }
+      function pauseThenResume() {
+        stopAuto();
+        window.clearTimeout(resumeTimer);
+      }
+
+      document.getElementById('prevBtn').addEventListener('click', function (e) { e.stopPropagation(); step(-1, true); });
+      document.getElementById('nextBtn').addEventListener('click', function (e) { e.stopPropagation(); step(1, true); });
+      document.getElementById('dots').addEventListener('click', function (e) {
+        var dot = e.target.closest('.dot');
+        if (!dot) return;
+        e.stopPropagation();
+        update(Number(dot.getAttribute('data-index')), 1);
+        pauseThenResume();
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('.topbar a'), function (link) {
+        link.addEventListener('click', function (e) { e.stopPropagation(); });
+      });
+      Array.prototype.forEach.call(document.querySelectorAll('.taste-btn'), function (button) {
+        button.addEventListener('click', function () {
+          update(Number(button.getAttribute('data-flavor')), 1);
+          pauseThenResume();
+          hero.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+          hero.focus({ preventScroll: true });
+        });
+      });
+      hero.addEventListener('click', function (e) {
+        if (e.target.closest('button,a') || dragged) return;
+        step(1, true);
+      });
+      hero.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') { e.preventDefault(); step(1, true); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1, true); }
+      });
+      hero.addEventListener('mouseenter', stopAuto);
+      hero.addEventListener('mouseleave', function () { startAuto(); hero.style.setProperty('--pointer-x', 0); hero.style.setProperty('--pointer-y', 0); });
+      hero.addEventListener('pointermove', function (e) {
+        if (reduceMotion || e.pointerType === 'touch') return;
+        var r = hero.getBoundingClientRect();
+        hero.style.setProperty('--pointer-x', (((e.clientX-r.left)/r.width)-.5)*10);
+        hero.style.setProperty('--pointer-y', (((e.clientY-r.top)/r.height)-.5)*8);
+      });
+      hero.addEventListener('touchstart', function (e) {
+        var t = e.changedTouches[0];
+        touchStartX = t.clientX; touchStartY = t.clientY; dragged = false; stopAuto();
+      }, { passive:true });
+      hero.addEventListener('touchmove', function (e) {
+        var t = e.changedTouches[0];
+        if (Math.abs(t.clientX-touchStartX) > 12 || Math.abs(t.clientY-touchStartY) > 12) dragged = true;
+      }, { passive:true });
+      hero.addEventListener('touchend', function (e) {
+        var t = e.changedTouches[0];
+        var dx = t.clientX-touchStartX;
+        var dy = t.clientY-touchStartY;
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1, true);
+        else pauseThenResume();
+        window.setTimeout(function () { dragged = false; }, 50);
+      }, { passive:true });
+
+      var contactForm = document.getElementById('contactForm');
+      var formSuccess = document.getElementById('formSuccess');
+      var contactFields = [
+        { input: document.getElementById('contactName'), error: document.getElementById('nameError'), emptyKey: 'nameEmpty', emptyFb: 'Please enter your name.', shortKey: 'nameShort', shortFb: 'Name must be at least 2 characters.' },
+        { input: document.getElementById('contactEmail'), error: document.getElementById('emailError'), emptyKey: 'emailEmpty', emptyFb: 'Please enter your email address.', typeKey: 'emailType', typeFb: 'Enter a valid email address.' },
+        { input: document.getElementById('contactMessage'), error: document.getElementById('messageError'), emptyKey: 'msgEmpty', emptyFb: 'Please enter a message.', shortKey: 'msgShort', shortFb: 'Message must be at least 10 characters.' }
+      ];
+
+      function validateContactField(field) {
+        var input = field.input;
+        var value = input.value.trim();
+        var message = '';
+        if (!value) message = window.__zingI18n ? window.__zingI18n.msg(field.emptyKey, field.emptyFb) : field.emptyFb;
+        else if (input.type === 'email' && input.validity.typeMismatch) message = window.__zingI18n ? window.__zingI18n.msg(field.typeKey, field.typeFb) : field.typeFb;
+        else if (input.hasAttribute('minlength') && value.length < Number(input.getAttribute('minlength'))) message = window.__zingI18n ? window.__zingI18n.msg(field.shortKey, field.shortFb) : field.shortFb;
+        input.setAttribute('aria-invalid', message ? 'true' : 'false');
+        field.error.textContent = message;
+        return !message;
+      }
+
+      contactFields.forEach(function (field) {
+        field.input.addEventListener('blur', function () { validateContactField(field); });
+        field.input.addEventListener('input', function () {
+          formSuccess.hidden = true;
+          if (field.input.getAttribute('aria-invalid') === 'true') validateContactField(field);
+        });
+      });
+
+      contactForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        formSuccess.hidden = true;
+        var isValid = true;
+        contactFields.forEach(function (field) {
+          if (!validateContactField(field)) isValid = false;
+        });
+        if (!isValid) {
+          var firstInvalid = contactForm.querySelector('[aria-invalid="true"]');
+          if (firstInvalid) firstInvalid.focus();
+          return;
+        }
+        contactForm.reset();
+        contactFields.forEach(function (field) {
+          field.input.setAttribute('aria-invalid', 'false');
+          field.error.textContent = '';
+        });
+        formSuccess.hidden = false;
+        formSuccess.focus({ preventScroll: true });
+      });
+
+      createAmbientBubbles();
+      update(0, 1);
+      startAuto();
+    })();
+  </script>
+</body>
+</html>
